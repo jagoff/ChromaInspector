@@ -1,0 +1,47 @@
+chroma:
+  mode: persistent          # persistent is the only supported mode right now
+  path: ~/.local/share/obsidian-rag/chroma
+  host: localhost
+  port: 8000
+  ssl: false
+  tenant: default_tenant
+  database: default_database
+
+features:
+  allow_delete: false       # UI never deletes unless true
+  allow_add: false          # disable write paths by default
+  export_csv: true
+  show_embeddings: false    # raw vectors off by default (noisy)
+
+ui:
+  page_title: "Chroma GUI"
+  default_query_limit: 20
+  max_query_limit: 200
+  theme_hint: "light"       # just a label shown in the sidebar
+
+views:
+  - name: "Notas Obsidian (activas)"
+    collection: "obsidian_notes_v9_741d239c"
+    display_fields: [note, folder, tags, file, parent]
+    default_query_limit: 20
+
+  - name: "URLs del vault (activas)"
+    collection: "obsidian_urls_v1_741d239c"
+    display_fields: [anchor, url, note, folder, source]
+    default_query_limit: 20
+
+saved_queries:
+  - name: "Buscar ELEVA"
+    view: "Notas Obsidian (activas)"
+    text: "ELEVA coaching framework"
+    where: null
+
+  - name: "Buscar Nodok"
+    view: "Notas Obsidian (activas)"
+    text: "Nodok.ai AI agency"
+    where: null
+
+  - name: "URLs en Inbox"
+    view: "URLs del vault (activas)"
+    text: "recent capture"
+    where: { folder: "00-Inbox" }
